@@ -1,10 +1,10 @@
 {
- "name": "みんなのカレンダー",
- "short_name": "カレンダー",
+ "name": "野沢家の予定",
+ "short_name": "野沢家の予定",
  "start_url": "index.html",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#3577ad",
+ "background_color": "#a6e0ef",
+ "theme_color": "#a6e0ef",
  "icons": [
   {
    "src": "gem-icon.png?v=2",
