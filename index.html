@@ -507,6 +507,7 @@ const kRO=new ResizeObserver(()=>drawK());
 let syncMsg='',syncing=false,again=false;
 const okUrl=u=>/^https:\/\/script\.google\.com\/[\w\-./]+\/exec$/.test(u);
 const valid=i=>i&&typeof i.id==='string'&&/^\w{1,60}$/.test(i.id)&&'meuonk'.includes(i.kind)&&i.kind.length===1&&Number.isFinite(i.u)&&i.d&&typeof i.d==='object'&&typeof i.d.name==='string'&&(i.kind!=='e'||(/^\d{4}-\d\d-\d\d$/.test(i.d.date)&&[i.d.s,i.d.e].every(t=>!t||/^\d\d:\d\d$/.test(t))&&(!i.d.who||Array.isArray(i.d.who))&&(!i.d.skip||Array.isArray(i.d.skip))));
+const why=e=>e.name==='AbortError'?'共有先の返事が遅すぎます。少し待って、もう一度つないでください':navigator.onLine===false?'インターネットにつながっていません':e.name==='SyntaxError'?'共有先から正しい返事がありません。URLが /exec で終わっているか確かめてください':e.name==='TypeError'?'共有先に入れません。Apps Scriptの「デプロイを管理」で、アクセスできるユーザーを「全員」、次のユーザーとして実行を「自分」にして、新バージョンでデプロイしてください':/^\d+$/.test(e.message)?`共有先でエラーが出ました（番号 ${e.message}）`:e.message==='busy'?'共有先が混みあっています。少し待ってください':`スクリプトでエラーが出ました: ${e.message.slice(0,120)}`;
 async function sync(){
  if(!cfg||sample)return;if(syncing){again=true;return}
  syncing=true;const c=cfg,sent=[...dirty].map(id=>items[id]).filter(Boolean);let ok=false;
@@ -516,7 +517,7 @@ async function sync(){
   if(cfg===c){for(const s of sent)if(items[s.id]?.u===s.u)dirty.delete(s.id);
    for(const i of r.items||[])if(valid(i)&&(!items[i.id]||i.u>items[i.id].u)){items[i.id]=i;dirty.delete(i.id)}
    store();syncMsg='みんなと共有中';ok=true}
- }catch(e){syncMsg=e.message==='key'?'合言葉がちがいます':e.message==='setup'?'code.gs の合言葉がまだ設定されていません':'共有先につながりません。変更は端末に残っていて、次につながったとき送ります'}
+ }catch(e){syncMsg=e.message==='key'?'合言葉がちがいます':e.message==='setup'?'code.gs の合言葉がまだ設定されていません':why(e)+'（予定はこの端末に残っています）'}
  syncing=false;render();if(again){again=false;sync()}
  return ok;
 }
