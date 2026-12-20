@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612201730">
+<meta name="version" content="202612201800">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>野沢家の予定</title>
@@ -88,6 +88,7 @@ h2{font:400 clamp(20px,2.6vw,26px)/1.35 var(--pop)}
 #soon li{padding:9px 0;border-top:1.5px solid light-dark(#2c1c1418,#fff2);display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;font-weight:700}#soon li:first-child{border:0}
 #soon h2{font-size:clamp(27px,3vw,34px)}#soon .k h2{font-size:21px}#soon .k li{grid-template-columns:5.2em minmax(0,1fr)}
 #soon li:has(time:empty){grid-template-columns:minmax(0,1fr)}#soon time:empty{display:none}#soon ul{margin-top:6px}#soon time{color:var(--sub)}#soon small{display:block;font-size:14px;font-weight:500;color:var(--sub)}#soon .b{display:block;font-size:15px;margin-top:2px;overflow-wrap:anywhere}
+#ren .rd{font:400 22px/1.3 var(--pop);margin-top:4px}#ren h3{font-size:15px;font-weight:700;margin-top:12px;color:var(--sub)}#ren ul{margin-top:2px}#ren li{display:block;padding:5px 0 5px 1.1em;position:relative;border:0;overflow-wrap:anywhere}#ren li::before{content:'';position:absolute;left:1px;top:1.05em;width:8px;height:8px;border-radius:50%;background:var(--act)}#ren .note{margin-top:12px}#ren .note a{color:inherit;display:inline-block;padding-block:8px}
 #soon .emp{margin-top:8px}#speakBtn{justify-self:start}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin-bottom:12px}
 .bar div{display:flex;gap:6px}
@@ -134,7 +135,7 @@ h2{font:400 clamp(20px,2.6vw,26px)/1.35 var(--pop)}
   <p class="note" style="margin-top:8px">予定は、別の日へドラッグすると移動・コピーできます。スマホでは長押ししてから動かします。</p>
   <div id="dayBox"></div>
  </section>
-<section id="soon" aria-label="今日と明日"><div class="c a"><h2 id="s0"></h2><div id="l0"></div></div><div class="c"><h2 id="s1"></h2><div id="l1"></div></div><div class="c k" id="kidC" hidden><h2>学校・保育園のこれから</h2><ul id="kidL"></ul></div><button id="speakBtn" class="main">ジェムに読んでもらう</button></section>
+<section id="soon" aria-label="学校・保育園"><div class="c a" id="ren"><h2>八幡小<wbr>れんらくちょう</h2><div id="renB"></div></div><div class="c k" id="kidC" hidden><h2>学校・保育園のこれから</h2><ul id="kidL"></ul></div><button id="speakBtn" class="main">ジェムに読んでもらう</button></section>
 <section id="kenko" hidden>
 <style>
 #kenko{background:var(--panel);border-radius:20px;padding:18px}
@@ -202,7 +203,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:light-dark(#1673c2,#ffc
  <section><b>メンバー</b><div id="mList"></div><form class="ln" id="mForm" style="padding:0;display:flex"><input id="mName" maxlength="12" aria-label="メンバーの名前" placeholder="呼び名（本名でなくてOK）" autocomplete="off"><button class="main">追加</button></form></section>
  <section><b>読みあげの声</b><label>声の感じ<select id="vS"><option value="zunda">ずんだもん（ネットの音声サービス）</option><option value="anime">アニメ風（高くて元気）</option><option value="kid">小さな子ども風（とても高い）</option><option value="hero">低めのヒーロー風</option><option value="plain">ふつう</option><option value="slow">ゆっくり</option></select></label><label id="vNL">声の種類<select id="vN"></select></label><div id="vZ" hidden><p class="note">読みあげる文は、無料の音声サービス（tts.quest）に送られます。家族の名前・苗字・市の名前は送らず、下の呼び方に置きかえます。予定の名前、時間、持ち物、宿題は送られます。知られたくない予定があるときは、ほかの声を選んでください。</p><div id="vC" class="two" style="margin-top:10px"></div><p class="note" style="margin-top:8px">音声: VOICEVOX:ずんだもん</p></div><button id="vT" style="justify-self:start">ためしに聞く</button><p class="note" id="vD">声はスマホやパソコンに入っている日本語の声を使います。種類は端末によって変わります。</p></section>
  <section><b>家族データの取りこみとバックアップ</b><p class="note">予定や記録をファイルから入れたり、控えを保存したりできます。自分で入れた予定は上書きしません。</p><label>ファイルを選ぶ<input id="bkIn" type="file" accept=".json,application/json"></label><button id="bkOut" style="justify-self:start">控えを保存</button></section>
- <section><b>学校・保育園のページ</b><p class="note">登録すると、朝6時・夕方4時半・夜7時半ごろに自動で読み、日付のある行事と持ち物を「今日・明日・これから」の欄に出します。「共有と自動通知」の設置が必要です。PDFや画像の中身は読めないので、新しいPDFが出たことだけ通知します。</p><div id="uList"></div>
+ <section><b>学校・保育園のページ</b><p class="note">登録すると、朝6時・夕方4時半・夜7時半ごろに自動で読み、日付のある行事と持ち物を「八幡小れんらくちょう」と「学校・保育園のこれから」に出します。「共有と自動通知」の設置が必要です。PDFや画像の中身は読めないので、新しいPDFが出たことだけ通知します。</p><div id="uList"></div>
   <form id="uForm" style="padding:0"><label>呼び名<input id="uName" maxlength="20" autocomplete="off" placeholder="例: 小学校"></label><label>URL<input id="uUrl" autocomplete="off" placeholder="https://"></label><fieldset><legend>だれの予定にするか</legend><div id="uWho" class="chks"></div></fieldset><p id="uErr" class="err" role="alert" hidden></p><button class="main" style="justify-self:start">登録</button></form></section>
  <section><b>おたよりを貼って取りこむ</b><form id="iForm" style="padding:0"><label>おたよりの文<textarea id="iText" rows="5" placeholder="12月22日(火) 終業式&#10;持ち物: 上ばき袋、通知表ファイル"></textarea></label><fieldset><legend>だれの予定</legend><div id="iWho" class="chks"></div></fieldset><div id="iRes"></div><button class="main" style="justify-self:start">読みとる</button></form></section>
  <section><b>学校・保育園の予定</b><label class="chk"><input type="checkbox" id="kidG">月のカレンダーのマスにも出す</label></section>
@@ -344,6 +345,7 @@ const save=(k,v)=>{try{localStorage.setItem('yotei.'+k,JSON.stringify(v));return
 let items=load('items',null),dirty=new Set(load('dirty',[])),sample=load('sample',false),cfg=load('cfg',null);
 let sel=ymd(new Date()),cur=sel.slice(0,7),filter=null,wx=load('jma',null),wxErr=false,editing=null,editDay=null,hx=load('hour',null),pose=0;
 if(!items)items={};
+try{if(window!==top)$('sample').querySelector('span').textContent='これは見本の画面です。天気や家族の予定は、GitHubのページ（ホーム画面のアイコン）で開くと出ます。'}catch{}
 if(sample){items=Object.fromEntries(Object.entries(items).filter(([,i])=>i.kind==='o'));sample=false;save('items',items);save('sample',false)}/* 前の版の見本を消す */
 const all=k=>Object.values(items).filter(i=>i.kind===k&&!i.del&&i.d);
 const ord=(a,b)=>(a.d.o??0)-(b.d.o??0)||(a.id<b.id?-1:1);
@@ -444,20 +446,18 @@ function render(){
  $('sample').hidden=!!ms.length;
  drawGem(w);drawSky(w);drawH();drawM();
  $('now').innerHTML=`<span class="dt">${md(now)}</span>山梨市<b>${w?esc(w.name):'天気'}</b><span class="t">${w?[w.hi!=null?`最高${w.hi}℃`:'',w.lo!=null?`最低${w.lo}℃`:'',w.pop!=null?popT(w):''].filter(Boolean).map(v=>`<span>${v}</span>`).join(''):wxErr?'気象庁の予報を読みこめませんでした':'読みこみ中'}</span>`;
- for(const n of[0,1]){const d=plus(now,n),q=daily(d),ev=on(d);$('s'+n).parentNode.hidden=d===sel;/* 選んだ日はカレンダーの下に出ているので、2回出さない */
-  $('s'+n).textContent=`${n?'明日':'今日'} ${md(d)}`;
-  $('l'+n).innerHTML=(n&&q?`<small>${esc(q.name)}${q.hi!=null?`　${q.hi}℃`:''}${q.lo!=null?` / ${q.lo}℃`:''}${q.pop!=null?`　${popT(q)}`:''}</small>`:'')+(ev.length?`<ul>${ev.map(i=>{const e=i.d;return`<li><time>${e.s?hm(span(e)[0]):e.info?'':'終日'}</time><div>${esc(e.name)}<small>${esc([names(e).join('・'),e.ride?'送り迎え':'',e.memo].filter(Boolean).join('　'))}</small>${e.bring?`<span class="b">持ち物: ${esc(e.bring)}</span>`:''}${e.hw?`<span class="b">宿題: ${esc(e.hw)}</span>`:''}</div></li>`}).join('')}</ul>`:'<div class="emp"><span class="gemF" role="img" aria-label="ジェム"></span><span>予定はありません。</span></div>')}
- {const L=[];for(let n=2;n<=21&&L.length<5;n++){const d=plus(now,n);for(const i of on(d).filter(isKid))if(i.d.date===d||n===2||i.d.rep)L.push([d,i.d])}
+ const ren=renNow(now);drawRen(ren,now);
+ {const L=[];for(let n=1;n<=21&&L.length<5;n++){const d=plus(now,n);for(const i of on(d).filter(i=>isKid(i)&&!ren.ids.has(i.id)&&i.d.name!=='学校の連絡'))if(i.d.date===d||n===1||i.d.rep)L.push([d,i.d])}
   $('kidC').hidden=!L.length;$('kidL').innerHTML=L.slice(0,6).map(([d,e])=>`<li><time>${md(d)}</time><div>${esc(e.name)}<small>${esc([names(e).join('・'),e.to&&e.to>d?`${md(e.to)}まで`:'',e.memo].filter(Boolean).join('　'))}</small>${e.bring?`<span class="b">持ち物: ${esc(e.bring)}</span>`:''}</div></li>`).join('')}
  const[Y,M]=cur.split('-').map(Number);$('range').textContent=`${Y}年${M}月`;
  $('who').innerHTML=`<button data-m="" aria-pressed="${!filter}">全員</button>`+ms.map(m=>`<button data-m="${esc(m.id)}" aria-pressed="${filter===m.id}"><i class="dot" style="--c:${col(m)}"></i>${esc(m.d.name)}</button>`).join('');
  const first=plus(cur+'-01',-S.w(cur+'-01')),len=Math.ceil((S.w(cur+'-01')+new Date(Y,M,0).getDate())/7)*7;
  $('grid').innerHTML=[...Array(len)].map((_,i)=>{const d=plus(first,i),q=daily(d),ev=mine(d).filter(i=>kidG||!isKid(i)),n=ev.length>6?5:6,h=HOL[d];
   return`<button data-d="${d}" aria-pressed="${d===sel}" aria-label="${md(d)}${h?' '+h:''}${q?' '+esc(q.name):''} 予定${ev.length}件" class="${d===now?'now ':''}${d.slice(0,7)!==cur?'out ':''}${S.w(d)===0||h?'sun':S.w(d)===6?'sat':''}"><span class="n"><b>${+d.slice(8)}</b>${q?`<i class="${q.kind}">${svg(q.kind)}</i>`:''}</span>${h?`<em>${h}</em>`:''}${ev.slice(0,n).map(x=>`<span class="chip" data-e="${esc(x.id)}" style="--c:${eCol(x.d)}">${esc(x.d.name)}</span>`).join('')}${ev.length>n?`<em>ほか${ev.length-n}件</em>`:''}</button>`}).join('');
- const q=daily(sel),k=q?q.kind:'none';
+ const q=daily(sel),k=q?q.kind:'none',hid=i=>sel===ren.d&&ren.ids.has(i.id);/* れんらくちょうに出ているものは、ここには出さない */
  $('dayBox').className=sel===now?'a':'';$('dayBox').innerHTML=`<div class="d"><i class="${k}">${svg(k)}</i><h2>${sel===now?'今日 ':sel===plus(now,1)?'明日 ':''}${md(sel)}${HOL[sel]?' '+HOL[sel]:''}<small>${q?`${esc(q.text)}${q.hi!=null?`　${q.hi}℃`:''}${q.lo!=null?` / ${q.lo}℃`:''}${q.pops.length?`<br>降水 ${q.pops.map(p=>`${p[0]}時〜 ${p[1]}%`).join('、')}`:q.pop!=null?`　降水${q.pop}%`:''}`:sel<now?'':'予報は7日先までです'}</small></h2></div><div class="evs">`+
- (mine(sel).map(i=>{const e=i.d,x=during(e,sel);
-  return`<button class="ev" data-e="${esc(i.id)}"><span class="h"><time>${e.s?hm(span(e)[0])+(e.e?'〜'+hm(span(e)[1]):'から'):e.info?'':'終日'}</time>${esc(e.name)}</span>${e.bring?`<span class="b">持ち物: ${esc(e.bring)}</span>`:''}${e.hw?`<span class="b">宿題: ${esc(e.hw)}</span>`:''}<span class="m">${ms.filter(m=>(e.who||[]).includes(m.id)).map(m=>`<span><i class="dot" style="--c:${col(m)}"></i>${esc(m.d.name)}</span>`).join('')}${e.loc?`<span>${esc(e.loc)}</span>`:''}${e.ride?'<span>送り迎え</span>':''}${e.rep?`<span>${RP[S.rep(e)]}</span>`:''}${isKid(i)?'<span>学校・保育園</span>':''}${bad(x)&&!e.info?`<span class="wet">${sky(x)} ${x.pop}%</span>`:''}${e.memo?`<span>${esc(e.memo)}</span>`:''}${e.src?`<span>${esc(e.src)}から自動</span>`:''}</span></button>`}).join('')||'<div class="emp"><span class="gemF" role="img" aria-label="ジェム"></span><p class="note">予定はありません。</p></div>')+`</div><button data-add="1" style="justify-self:start">この日に追加</button>`;
+ (mine(sel).filter(i=>!hid(i)).map(i=>{const e=i.d,x=during(e,sel);
+  return`<button class="ev" data-e="${esc(i.id)}"><span class="h"><time>${e.s?hm(span(e)[0])+(e.e?'〜'+hm(span(e)[1]):'から'):e.info?'':'終日'}</time>${esc(e.name)}</span>${e.bring?`<span class="b">持ち物: ${esc(e.bring)}</span>`:''}${e.hw?`<span class="b">宿題: ${esc(e.hw)}</span>`:''}<span class="m">${ms.filter(m=>(e.who||[]).includes(m.id)).map(m=>`<span><i class="dot" style="--c:${col(m)}"></i>${esc(m.d.name)}</span>`).join('')}${e.loc?`<span>${esc(e.loc)}</span>`:''}${e.ride?'<span>送り迎え</span>':''}${e.rep?`<span>${RP[S.rep(e)]}</span>`:''}${isKid(i)?'<span>学校・保育園</span>':''}${bad(x)&&!e.info?`<span class="wet">${sky(x)} ${x.pop}%</span>`:''}${e.memo?`<span>${esc(e.memo)}</span>`:''}${e.src?`<span>${esc(e.src)}から自動</span>`:''}</span></button>`}).join('')||'<div class="emp"><span class="gemF" role="img" aria-label="ジェム"></span><p class="note">予定はありません。</p></div>')+`${mine(sel).some(hid)?'<p class="note">学校の連絡は「八幡小れんらくちょう」に出ています。</p>':''}</div><button data-add="1" style="justify-self:start">この日に追加</button>`;
  $('status').textContent=[wx?`${new Date(wx.from).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'numeric'})}発表の予報${wxErr?'（更新できず、前回のもの）':''}`:'',cfg?syncMsg:'予定はこの端末だけに保存されています'].filter(Boolean).join('。');
  drawK();drawLink();
 }
@@ -472,6 +472,17 @@ $('fuki').onclick=e=>{if(done(e))return;
  if(e.target.closest('[data-mm]')){$('mmW').innerHTML='<option value="">みんな</option>'+members().map(m=>`<option>${esc(m.d.name)}</option>`).join('');$('mmI').value='';$('mmDlg').showModal();$('mmI').focus()}
  else if(e.target.closest('[data-say]')){if(zOn||talk?.speaking||talk?.pending)stopV();else if(!talk)toast('この端末では読みあげられません');else speak(['ジェムだよ！伝言があるよ！',...memos().map(i=>`${i.d.to?i.d.to+'へ。':''}${i.d.name}。`),'わん！'],true)}};
 $('mmF').onsubmit=e=>{e.preventDefault();const t=$('mmI').value.trim();if(!t)return;put('j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),'j',{name:t,to:$('mmW').value,at:Date.now()});$('mmDlg').close();toast('ジェムが伝えます');scrollTo({top:0,behavior:'smooth'})};
+/* ---------- 八幡小れんらくちょう（次に学校へ行く日の連絡。15時をすぎたら、次の日の分が出ていればそちら） ---------- */
+const isRen=i=>i.d.name==='学校の連絡';
+function renNow(now){const L=all('e').filter(i=>isRen(i)&&i.d.date>=now).sort((a,b)=>a.d.date<b.d.date?-1:a.d.date>b.d.date?1:b.u-a.u),nx=L.find(i=>i.d.date>now),c=L[0]?.d.date===now&&new Date().getHours()>=15&&nx?nx:L[0];
+ if(!c)return{d:'',ids:new Set(),ev:[]};const d=c.d.date,ev=on(d).filter(i=>isKid(i)&&!isRen(i)&&meet(i.d,c.d));
+ return{d,c:c.d,ev,late:d===now&&new Date().getHours()>=15,ids:new Set([...ev,...L.filter(i=>i.d.date===d)].map(i=>i.id))}}
+const cut=t=>{const o=[''];let k=0;for(const c of String(t||'')){if('（(「『'.includes(c))k++;if('）)」』'.includes(c))k=Math.max(0,k-1);if(c==='、'&&!k)o.push('');else o[o.length-1]+=c}return o.map(x=>x.trim()).filter(Boolean)};
+function drawRen(R,now){const u=all('u').find(i=>/小/.test(i.d.name))?.d,n=all('n').find(i=>/小/.test(i.d.name))?.d,url=[R.c?.url,u?.url].find(x=>/^https:\/\//.test(x||'')),
+ sec=(t,a)=>a.length?`<h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ $('renB').innerHTML=(R.c?`<p class="rd">${R.d===now?'今日 ':R.d===plus(now,1)?'明日 ':''}${md(R.d)}</p>`+sec('れんらく',[...cut(R.c.memo),...R.ev.map(i=>i.d.name+(i.d.memo?`（${i.d.memo}）`:''))])+sec('持ち物',[R.c,...R.ev.map(i=>i.d)].flatMap(e=>cut(e.bring)))+sec('宿題',[R.c,...R.ev.map(i=>i.d)].flatMap(e=>cut(e.hw)))+(R.late?'<p class="note">次の日の連絡は、まだ出ていません。</p>':'')
+  :`<p>${!u?'小学校のページがまだ登録されていません。':cfg?'新しい連絡は、まだ出ていません。':'家族とつなぐと、学校のページの連絡がここに出ます。'}</p>`)
+  +`<p class="note">${n?.at?`${new Date(n.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}に学校のページを確認${n.err?'（読めませんでした）':''}　`:''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">学校のページを見る</a>`:''}</p>`}
 let drag=null;
 let toastT;
 function toast(t,undo){const b=$('toast');b.firstElementChild.textContent=t;const u=b.lastElementChild;u.hidden=!undo;u.onclick=()=>{b.hidden=true;undo()};b.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>b.hidden=true,6000)}
