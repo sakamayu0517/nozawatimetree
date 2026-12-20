@@ -90,7 +90,7 @@ h2{font:400 clamp(20px,2.6vw,26px)/1.35 var(--pop)}
 #grid .now b{background:var(--act)}#grid .out{opacity:.4}
 #grid .sun b{color:var(--warn)}#grid .sat b{color:light-dark(#1d5fb5,#8fc1ff)}#grid .now b{color:var(--acttx)}
 #grid [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act)}
-.chip,.ev{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.drop{box-shadow:inset 0 0 0 3px var(--sun)!important;background:light-dark(#fff1cf,#5a3f1a)!important}.held{opacity:.35}#ghost{position:fixed;z-index:9;pointer-events:none;left:0;top:0;padding:6px 12px;border-radius:8px;background:var(--c);color:#fff;font-weight:700;font-size:15px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 16px #0006}
+.chip,.ev{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.drop{box-shadow:inset 0 0 0 3px var(--sun)!important;background:light-dark(#fff1cf,#5a3f1a)!important}.held{opacity:.35}.dragging #fab,.dragging #toast{visibility:hidden}#ghost{position:fixed;z-index:9;pointer-events:none;left:0;top:0;padding:6px 12px;border-radius:8px;background:var(--c);color:#fff;font-weight:700;font-size:15px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 16px #0006}
 .chip{display:block;background:var(--c);color:#fff;border-radius:4px;font-size:11px;line-height:17px;padding:0 4px;white-space:nowrap;overflow:hidden;font-weight:700}
 #grid em{font-style:normal;font-size:11px;line-height:13px;color:var(--sub)}
 #dayBox{margin-top:16px;background:var(--panel);border-radius:20px;padding:16px;display:grid;gap:10px}
@@ -111,7 +111,6 @@ h2{font:400 clamp(20px,2.6vw,26px)/1.35 var(--pop)}
 @media(min-width:900px){#body{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}#board{grid-row:1;grid-column:1}#soon{grid-row:1;grid-column:2}}
 </style>
 <main id="body" class="in">
-<section id="soon" aria-label="今日と明日"><div class="c a"><h2 id="s0"></h2><div id="l0"></div></div><div class="c"><h2 id="s1"></h2><div id="l1"></div></div><div class="c k" id="kidC" hidden><h2>学校・保育園のこれから</h2><ul id="kidL"></ul></div><button id="speakBtn" class="main">ジェムに読んでもらう</button></section>
 <section id="board">
   <div class="bar"><h2 id="range"></h2><div><button id="prev" aria-label="前の月">前</button><button id="today">今日</button><button id="next" aria-label="次の月">次</button></div></div>
   <div id="who" role="group" aria-label="人でしぼりこむ"></div>
@@ -120,6 +119,7 @@ h2{font:400 clamp(20px,2.6vw,26px)/1.35 var(--pop)}
   <p class="note" style="margin-top:8px">予定は、別の日へドラッグすると移動・コピーできます。スマホでは長押ししてから動かします。</p>
   <div id="dayBox"></div>
  </section>
+<section id="soon" aria-label="今日と明日"><div class="c a"><h2 id="s0"></h2><div id="l0"></div></div><div class="c"><h2 id="s1"></h2><div id="l1"></div></div><div class="c k" id="kidC" hidden><h2>学校・保育園のこれから</h2><ul id="kidL"></ul></div><button id="speakBtn" class="main">ジェムに読んでもらう</button></section>
 <section id="kenko" hidden>
 <style>
 #kenko{background:var(--panel);border-radius:20px;padding:18px}
@@ -468,10 +468,10 @@ $('evSkip').onclick=()=>{const id=editing,d=items[id].d;$('evDlg').close();put(i
 {let st=null,noClick=false,hov=null,hovT=0,raf=0;
  const cell=(x,y)=>document.elementFromPoint(x,y)?.closest('#grid [data-d]');
  const paint=()=>{document.querySelector('.drop')?.classList.remove('drop');const c=cell(drag.x,drag.y);drag.to=c?.dataset.d||null;if(c&&drag.to!==drag.from)c.classList.add('drop')};
- const tick=()=>{if(!drag)return;const v=drag.y<70?-9:drag.y>innerHeight-70?9:0;if(v){scrollBy(0,v);paint()}raf=requestAnimationFrame(tick)};
- const begin=()=>{const i=items[st.id];if(!i||i.del){st=null;return}drag={id:st.id,from:st.from,x:st.x,y:st.y};st.el.classList.add('held');const g=document.createElement('div');g.id='ghost';g.textContent=i.d.name;g.style.setProperty('--c',eCol(i.d));document.body.append(g);place();try{navigator.vibrate?.(15)}catch{}raf=requestAnimationFrame(tick)};
+ const tick=()=>{if(!drag)return;const v=cell(drag.x,drag.y)?0:drag.y<70?-9:drag.y>innerHeight-70?9:0;if(v){scrollBy(0,v);paint()}raf=requestAnimationFrame(tick)};
+ const begin=()=>{const i=items[st.id];if(!i||i.del){st=null;return}drag={id:st.id,from:st.from,x:st.x,y:st.y};st.el.classList.add('held');document.body.classList.add('dragging');const g=document.createElement('div');g.id='ghost';g.textContent=i.d.name;g.style.setProperty('--c',eCol(i.d));document.body.append(g);place();try{navigator.vibrate?.(15)}catch{}raf=requestAnimationFrame(tick)};
  const place=()=>{const g=$('ghost');if(g)g.style.transform=`translate(${Math.min(drag.x+10,innerWidth-g.offsetWidth-6)}px,${drag.y-44}px)`};
- const end=ok=>{clearTimeout(st?.t);const d=drag;st=null;if(!d)return;drag=null;cancelAnimationFrame(raf);clearTimeout(hovT);hov=null;$('ghost')?.remove();document.querySelector('.drop')?.classList.remove('drop');document.querySelectorAll('.held').forEach(x=>x.classList.remove('held'));noClick=true;setTimeout(()=>noClick=false,80);if(d.late)render();if(ok&&d.to&&d.to!==d.from)ask(d.id,d.from,d.to)};
+ const end=ok=>{clearTimeout(st?.t);const d=drag;st=null;if(!d)return;drag=null;document.body.classList.remove('dragging');cancelAnimationFrame(raf);clearTimeout(hovT);hov=null;$('ghost')?.remove();document.querySelector('.drop')?.classList.remove('drop');document.querySelectorAll('.held').forEach(x=>x.classList.remove('held'));noClick=true;setTimeout(()=>noClick=false,80);if(d.late)render();if(ok&&d.to&&d.to!==d.from)ask(d.id,d.from,d.to)};
  addEventListener('pointerdown',e=>{const el=e.target.closest?.('#grid .chip,#dayBox .ev');if(!el||e.button||!e.isPrimary||drag)return;
   clearTimeout(st?.t);const me=st={id:el.dataset.e,from:el.closest('#grid [data-d]')?.dataset.d||sel,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,el,m:e.pointerType==='mouse'};
   if(!st.m){st.t=setTimeout(()=>{if(st===me)begin()},380);el.addEventListener('touchmove',v=>{if(drag&&v.cancelable)v.preventDefault()},{passive:false})}});
