@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612201830">
+<meta name="version" content="202612201900">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>野沢家の予定</title>
@@ -464,12 +464,11 @@ function render(){
 /* ---------- 伝言メモ（kind j） ---------- */
 const memos=()=>all('j').sort((a,b)=>(+b.d.at||0)-(+a.d.at||0));
 const mTx=i=>`<p>${i.d.to?`<small>${esc(i.d.to)}へ</small>`:''}${esc(i.d.name)}</p>`,mLi=i=>`<li>${mTx(i)}<button data-done="${esc(i.id)}" aria-label="「${esc(i.d.name)}」はすんだ">すんだ</button></li>`;
-function drawM(){const L=memos(),n=L.length,h=n?`<ul>${L.slice(0,3).map(i=>`<li>${mTx(i)}</li>`).join('')}</ul><div class="f"><button data-say>声で聞く</button>${n>3?`<small>ほか${n-3}件は、下の伝言メモに</small>`:''}</div>`:'<div class="f"><span>いまは伝言がないよ！</span></div>';
+function drawM(){const L=memos(),n=L.length,h=n?`<ul>${L.slice(0,3).map(i=>`<li>${mTx(i)}</li>`).join('')}</ul>${n>3?`<div class="f"><small>ほか${n-3}件は、下の伝言メモに</small></div>`:''}`:'<div class="f"><span>いまは伝言がないよ！</span></div>';
  if($('fuki').dataset.h!==h){$('fuki').dataset.h=h;$('fuki').innerHTML=h}$('mmL').innerHTML=L.map(mLi).join('')}
 function done(e){const id=e.target.closest('[data-done]')?.dataset.done;if(!id||!items[id])return false;const d=items[id].d;put(id,'j',d,true);toast('伝言を1つ片づけました',()=>put(id,'j',d));return true}
 $('fuki').onclick=$('mm').onclick=e=>{if(done(e))return;
- if(e.target.closest('[data-mm]')){$('mmW').innerHTML='<option value="">みんな</option>'+members().map(m=>`<option>${esc(m.d.name)}</option>`).join('');$('mmI').value='';$('mmDlg').showModal();$('mmI').focus()}
- else if(e.target.closest('[data-say]')){if(zOn||talk?.speaking||talk?.pending)stopV();else if(!talk)toast('この端末では読みあげられません');else speak(['ジェムだよ！伝言があるよ！',...memos().map(i=>`${i.d.to?i.d.to+'へ。':''}${i.d.name}。`),'わん！'],true)}};
+ if(e.target.closest('[data-mm]')){$('mmW').innerHTML='<option value="">みんな</option>'+members().map(m=>`<option>${esc(m.d.name)}</option>`).join('');$('mmI').value='';$('mmDlg').showModal();$('mmI').focus()}};
 $('mmF').onsubmit=e=>{e.preventDefault();const t=$('mmI').value.trim();if(!t)return;put('j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),'j',{name:t,to:$('mmW').value,at:Date.now()});$('mmDlg').close();toast('ジェムが伝えます');scrollTo({top:0,behavior:'smooth'})};
 /* ---------- 八幡小れんらくちょう（次に学校へ行く日の連絡。15時をすぎたら、次の日の分が出ていればそちら） ---------- */
 const isRen=i=>i.d.name==='学校の連絡';
@@ -725,7 +724,7 @@ const stopV=()=>{zOn=0;zA.pause();talk?.cancel();setTimeout(label,50)};
 const jas=()=>talk?.getVoices().filter(v=>/^ja/i.test(v.lang))||[];
 const label=()=>$('speakBtn').textContent=zOn||talk?.speaking||talk?.pending?'止める':vo.s==='zunda'?'ずんだもんに読んでもらう':'ジェムに読んでもらう';
 const yomi=s=>s.replace(/[（(]〜([^）)]+)[）)]/g,'、$1まで、').replace(/(\d+)\/(\d+)（(.)）/g,'$1月$2日、$3曜日').replace(/(\d+):00/g,'$1時').replace(/(\d+):(\d\d)/g,(_,a,b)=>+a+'時'+ +b+'分').replace(/〜/g,'から').replace(/-(\d+)℃/g,'マイナス$1度').replace(/℃/g,'度').replace(/[・　]/g,'、').replace(/[（）()「」]/g,'、').replace(/、+/g,'、').replace(/、([。！])/g,'$1');
-function speak(L,own){talk.cancel();const js=jas(),lo=js.filter(v=>v.localService),all=own&&lo.length?lo:js,/* 伝言は、できるだけ端末の中の声で読む */v=all.find(v=>v.name===vo.n)||all.find(v=>/Nanami|O-?Ren|Kyoko|Google/i.test(v.name))||all[0],[p,r]=STY[vo.s]||STY.anime;
+function speak(L){talk.cancel();const all=jas(),v=all.find(v=>v.name===vo.n)||all.find(v=>/Nanami|O-?Ren|Kyoko|Google/i.test(v.name))||all[0],[p,r]=STY[vo.s]||STY.anime;
  for(const t of L){const u=new SpeechSynthesisUtterance(yomi(t));u.lang='ja-JP';if(v)u.voice=v;u.pitch=p;u.rate=r;u.onend=u.onerror=()=>setTimeout(label,80);talk.speak(u)}$('speakBtn').textContent='止める'}
 function story(){const now=ymd(new Date()),h=new Date().getHours(),L=[`${h<4||h>=18?'こんばんは':h<11?'おはよう':'こんにちは'}！ジェムだよ！`],w=daily(now);
  if(w&&h<17)L.push(`今日の山梨市は、${w.name}。${w.hi!=null?`最高${w.hi}℃だよ。`:''}${w.pop>=50?'かさを忘れないでね！':''}`);
