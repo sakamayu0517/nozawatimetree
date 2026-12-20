@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>シャインマスカット日記</title>
+<link rel="icon" href="gem-icon.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="gem-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12190c);--ink:light-dark(#22300f,#f0f6e2);--sub:light-dark(#586844,#b5c59b);--line:light-dark(#dde6cd,#334022);--panel:light-dark(#f2f7e6,#1d2714);--leaf:light-dark(#3f7a1c,#a9d86a);--lt:light-dark(#fff,#16210b);--sky:light-dark(#cfe88f,#2c4416);--warn:light-dark(#b3261e,#ffb1a8);--pop:"Mochiy Pop One","M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+.in{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2{font-family:var(--pop);font-weight:400;line-height:1.35}h2{font-size:clamp(20px,2.6vw,26px)}
+button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
+button,.btn{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);font-weight:700;cursor:pointer}
+button.main{background:var(--leaf);border-color:var(--leaf);color:var(--lt)}button.danger{color:var(--warn)}
+:focus-visible{outline:3px solid #ff8a00;outline-offset:2px}[hidden]{display:none!important}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);font-size:16px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}.note{font-size:14px;color:var(--sub)}.err{color:var(--warn);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+header{background:var(--sky);overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding-top:14px}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}.top a{min-height:44px;display:flex;align-items:center}.top h1{font-size:clamp(21px,4vw,32px)}
+#hd{padding-block:12px 26px;align-self:center}#hd b{display:block;font:400 clamp(26px,5.4vw,46px)/1.25 var(--pop);text-wrap:balance;word-break:auto-phrase}#hd p{font-weight:700;margin-top:6px}
+#art{width:clamp(130px,24vw,260px);height:auto;align-self:end;display:block}
+#link{background:light-dark(#22300f,#e4f3c4);color:light-dark(#fff,#22300f);padding-block:10px;font-size:15px;font-weight:700}
+main{display:grid;gap:34px;padding-block:26px 110px}
+</style>
+</head>
+<body>
+<div id="link" hidden><div class="in"></div></div>
+<header><div class="in"><div class="top"><h1>シャインマスカット日記</h1><a href="index.html">野沢家の予定へ</a></div><div id="hd"><b id="h1"></b><p id="h2"></p></div><svg id="art" viewBox="0 0 220 230" role="img" aria-label="シャインマスカットの房"></svg></div></header>
+<main class="in">
+<style>
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.wk,#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.wk span{text-align:center;font-size:13px;font-weight:700;color:var(--sub);padding:4px}#grid{gap:4px}
+#grid button{min-height:clamp(84px,11vw,112px);border:0;border-radius:10px;background:var(--panel);padding:3px;display:flex;flex-direction:column;gap:2px;align-items:stretch;justify-content:flex-start;text-align:start;overflow:hidden}
+#grid b{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:14px;line-height:1}#grid .now b{background:var(--leaf);color:var(--lt)}#grid .out{opacity:.4}#grid [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--leaf)}
+#grid span{font-size:11px;line-height:17px;border-radius:4px;padding:0 4px;white-space:nowrap;overflow:hidden;font-weight:700}#grid .w{background:var(--leaf);color:var(--lt)}#grid .p{box-shadow:inset 0 0 0 1.5px var(--leaf)}
+#grid img{width:100%;height:34px;object-fit:cover;border-radius:5px;display:block}#grid em{font-style:normal;font-size:11px;line-height:13px;color:var(--sub)}
+#day{background:var(--panel);border-radius:20px;padding:16px;margin-top:14px;display:grid;gap:12px}
+.e{padding:14px 0;border-top:1.5px solid var(--line)}#day .e:first-of-type{border-top:0;padding-top:0}.e h3{font-size:17px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.t{font-size:13px;background:var(--leaf);color:var(--lt);border-radius:5px;padding:1px 8px}.e p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}.e .s{font-size:14px;color:var(--sub);font-weight:700}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph button{padding:0;border:0;border-radius:12px;overflow:hidden;width:104px;height:104px;min-height:0;position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph i{position:absolute;right:4px;bottom:4px;background:#000a;color:#fff;font-size:11px;font-style:normal;padding:1px 6px;border-radius:5px}
+#year .r{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:center;min-height:32px;font-size:14px;font-weight:700}#year .k{position:relative;height:18px;background:var(--panel);border-radius:5px;overflow:hidden}#year .k i{position:absolute;inset-block:0;background:light-dark(#9ccc3c,#6fa02e);border-radius:5px}#year .on i{background:var(--leaf)}#year .n{position:absolute;inset-block:-8px;width:2.5px;background:light-dark(#d0451b,#ff9a6b)}
+#year .m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--sub);text-align:center}
+#steps{display:grid;gap:10px;margin-top:14px}#steps li{background:var(--panel);border-radius:14px;padding:12px 14px}#steps b{display:block;font-size:20px;line-height:1.3}
+@media(min-width:860px){#two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;align-items:start}#steps{grid-template-columns:repeat(3,minmax(0,1fr))}#day{margin-top:44px}}
+</style>
+<section id="two"><div><div class="bar"><h2 id="ym"></h2><div class="row"><button id="prev" aria-label="前の月">前</button><button id="now">今日</button><button id="next" aria-label="次の月">次</button></div></div>
+<div class="wk" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div><div id="grid"></div><p class="note" style="margin-top:6px">ぬりつぶしは日記に書いた作業、白ぬきは時期の目安です。</p></div><div id="day"></div></section>
+<section id="plan"><h2>満開日から出す作業の日にち</h2><div class="row" style="align-items:end;margin-top:8px"><label style="width:220px"><span id="blL"></span><input id="bl" type="date"></label><button id="blX" hidden>消す</button></div><p class="note" id="blN" style="margin-top:6px"></p><ul id="steps"></ul>
+<p class="note" style="margin-top:8px">薬の種類・濃度・回数は、使う薬のラベルと、JAや普及センターの最新の防除暦を必ず確認してください。</p></section>
+<section id="year"><h2>1年の流れ</h2><div style="margin-top:10px"><div class="r"><span></span><div class="m" id="mon"></div></div><div id="bars"></div></div>
+<p class="note" style="margin-top:8px">露地の目安です。畑や天候で前後します。参考: <a href="https://www.pref.yamanashi.jp/documents/98810/r03houkoku03.pdf" rel="noreferrer">山梨県の試験報告</a>、<a href="https://www.pref.okayama.jp/uploaded/life/55805_6406796_misc.pdf" rel="noreferrer">岡山県のホルモン処理</a>と<a href="https://www.pref.okayama.jp/uploaded/life/55805_6406816_misc.pdf" rel="noreferrer">結実後の管理</a>、<a href="https://www.pref.fukushima.lg.jp/uploaded/attachment/735356.pdf" rel="noreferrer">福島県の栽培マニュアル</a></p></section>
+<section><div class="bar"><h2>日記をさがす</h2></div><div class="two"><label>ことば<input id="q" autocomplete="off" placeholder="例: べと病"></label><label>作業<select id="qw"></select></label></div><p id="sum" style="margin-top:12px;font-weight:700"></p><div id="list" style="margin-top:6px"></div><button id="more" hidden>もっと見る</button></section>
+</main>
+<button id="fab" class="main">日記を書く</button>
+<style>
+#fab{position:fixed;right:max(16px,3vw);bottom:18px;min-height:54px;border-radius:27px;padding-inline:24px;box-shadow:0 3px 0 #0003;z-index:2}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#0b1405b0}
+#f{display:grid;gap:14px;padding:20px}fieldset{border:0;margin:0;padding:0}legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.ck{display:flex;flex-wrap:wrap;gap:6px}.ck label{position:relative;display:block}.ck input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.ck span{display:grid;place-items:center;min-height:44px;padding:4px 14px;border:1.5px solid var(--line);border-radius:22px}.ck input:checked+span{background:var(--leaf);border-color:var(--leaf);color:var(--lt)}.ck input:focus-visible+span{outline:3px solid #ff8a00;outline-offset:2px}
+.fp{position:relative;overflow:hidden;display:inline-flex;align-items:center}.fp input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.box{background:var(--panel);border-radius:14px;padding:12px;display:grid;gap:10px}
+#v{width:auto;max-width:calc(100vw - 16px);background:#000;border-radius:12px}#v img{display:block;max-width:100%;max-height:calc(100dvh - 110px);margin:auto}#v div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;color:#fff}#v button{background:#222;color:#fff;border-color:#555}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:5;background:#22300f;color:#fff;border:1px solid #fff5;border-radius:12px;padding:10px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}#toast button{background:none;border:0;color:#d8f08a;padding:0 6px;flex:none}
+</style>
+<dialog id="dlg" aria-labelledby="dT"><form id="f" novalidate><h2 id="dT"></h2>
+<label style="max-width:240px">日にち<input id="fd" type="date"></label>
+<fieldset><legend>した作業（いくつでも）</legend><div id="fw" class="ck"></div></fieldset>
+<div id="spr" class="box" hidden><b>使った薬の記録</b><label>薬の名前<input id="fa" maxlength="80" autocomplete="off"></label><div class="two"><label>倍率・濃度<input id="fb" maxlength="30" autocomplete="off" placeholder="ラベルどおりに"></label><label>使った量<input id="fc" maxlength="30" autocomplete="off" placeholder="例: 200L"></label></div></div>
+<div id="har" class="box" hidden><div class="two"><label>収穫量（kg）<input id="fk" type="number" inputmode="decimal" min="0" step="0.1"></label><label>糖度（度）<input id="fs" type="number" inputmode="decimal" min="0" max="40" step="0.1"></label></div></div>
+<label>畑（何か所もあるとき）<input id="fp" maxlength="30" autocomplete="off" list="fl" placeholder="例: 家の前"></label><datalist id="fl"></datalist>
+<label>日記<textarea id="ft" rows="5" maxlength="2000" placeholder="気づいたこと、房の様子、来年へのメモなど"></textarea></label>
+<fieldset><legend>写真（6枚まで）</legend><div id="pv" class="ph"></div><label class="btn fp" style="margin-top:8px">写真をえらぶ・とる<input id="fi" type="file" accept="image/*" multiple></label></fieldset>
+<p id="er" class="err" role="alert" hidden></p><div class="row"><button class="main" id="sv">保存</button><button type="button" id="cc">やめる</button><button type="button" id="dl" class="danger" hidden>この日記を削除</button></div></form></dialog>
+<dialog id="v"><img alt="日記の写真"><div><span></span><button>とじる</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>元に戻す</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('yotei.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('yotei.'+k,JSON.stringify(v));return true}catch{toast('この端末に保存できませんでした');return false}};
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return ymd(d)},md=s=>{const d=day(s);return`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`},diff=(a,b)=>Math.round((day(a)-day(b))/864e5),T=()=>ymd(new Date());
+const WORK=['剪定','粗皮けずり','施肥','芽かき','誘引','摘心','房づくり','ジベ1回目','ジベ2回目','摘粒','袋かけ','消毒','草刈り','水やり','収穫','棚・道具の手入れ','その他'];
+const SPR=['消毒','ジベ1回目','ジベ2回目'];
+/* 月で決まる作業 [名前,開始,終わり]（年またぎは2本）。満開日で決まる作業 [名前,何日後から,何日後まで,説明] */
+const FIX=[['剪定','12-01','12-31'],['剪定','01-01','02-28'],['粗皮けずり','02-01','02-28'],['発芽・展葉','04-10','05-05'],['芽かき・誘引','04-20','05-25'],['お礼肥・施肥','11-01','11-30']];
+const BL=[['房づくり',-7,0,'花が咲きはじめるころ、花穂の先を残して整える'],['種なし処理（ストマイ）',-14,-5,'満開の14日前から、花が咲きはじめるころまで'],['ジベ1回目',0,3,'房の花が全部咲いたのを確かめてから'],['ジベ2回目',10,15,'粒を大きくするため'],['摘粒 1回目',10,20,'粒が急に太るので早めに'],['摘粒 仕上げ・袋かけ',25,40,'摘粒が終わりしだい、早めに袋をかける'],['収穫',95,130,'糖度と粒の様子を見て決める']];
+let items=load('items',{})||{},cfg=load('cfg',null),sel=T(),cur=sel.slice(0,7),show=15,H={},edit=null,pics=[],msg='',bad=false;
+const ent=()=>Object.values(items).filter(i=>i.kind==='b'&&!i.del&&i.d&&!i.d.bloom&&/^\d{4}-\d\d-\d\d$/.test(i.d.date)).sort((a,b)=>a.d.date<b.d.date?1:a.d.date>b.d.date?-1:a.id<b.id?1:-1);
+const bloom=y=>{const i=items['bloom_'+y];return i&&!i.del&&/^\d{4}-\d\d-\d\d$/.test(i.d.date)?i.d.date:null};
+const base=y=>bloom(y)||y+'-05-27';
+/* 収穫が終わったら来年の分を出す */
+const planY=()=>{const y=+sel.slice(0,4);return sel>plus(base(y),130)?y+1:y};
+function tasks(y){const b=base(y),L=FIX.map(([n,s,e])=>({n,s:y+'-'+s,e:y+'-'+e}));for(const[n,s,e,t]of BL)L.push({n,s:plus(b,s),e:plus(b,e),t,b:true});return L}
+const at=d=>tasks(+d.slice(0,4)).filter(t=>d>=t.s&&d<=t.e);
+function put(id,d,del=false){items=load('items',{})||{};const dirty=new Set(load('dirty',[]));items[id]={id,kind:'b',u:Math.max(Date.now(),(items[id]?.u||0)+1),del,d};dirty.add(id);const ok=save('items',items);save('dirty',[...dirty]);draw();sync();return ok}
+let tt;function toast(t,undo){const b=$('toast'),u=b.lastElementChild;b.firstElementChild.textContent=t;u.hidden=!undo;u.onclick=()=>{b.hidden=true;undo()};b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,6000)}
+
+/* ---------- 写真。端末のIndexedDBに置き、つながっていればGoogleドライブへ ---------- */
+const DB=new Promise((ok,ng)=>{try{const r=indexedDB.open('budou',1);r.onupgradeneeded=()=>r.result.createObjectStore('h',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)}catch(e){ng(e)}});DB.catch(()=>{});
+const dbPut=async o=>{const d=await DB;return new Promise((ok,ng)=>{const t=d.transaction('h','readwrite');t.objectStore('h').put(o);t.oncomplete=ok;t.onerror=t.onabort=()=>ng(t.error)})};
+const dbAll=async()=>{const d=await DB;return new Promise((ok,ng)=>{const r=d.transaction('h').objectStore('h').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)})};
+/* メモリには小さい画像だけ持つ。大きい画像 full は必要なときに読む */
+const lite=({full,...o})=>({...o,has:!!full});
+const dbGet=async id=>{const d=await DB;return new Promise((ok,ng)=>{const r=d.transaction('h').objectStore('h').get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)})};
+const TH=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
+const pics4=id=>Object.values(H).filter(h=>!h.del&&h.d.diary===id&&TH.test(h.d.th)).sort((a,b)=>(a.d.n-b.d.n)||(a.id<b.id?-1:1));
+async function shrink(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const mk=(m,q)=>{const k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+ let th=mk(260,.6);if(th.length>30000)th=mk(180,.5);return{full:mk(1600,.8),th}}finally{URL.revokeObjectURL(u)}}
+
+/* ---------- 共有 ---------- */
+async function post(o,ms=60000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(cfg.url,{method:'POST',body:JSON.stringify({key:cfg.key,...o}),signal:c.signal});const j=await r.json();if(!j.ok)throw Error(j.error||'');return j}finally{clearTimeout(t)}}
+let busy=false,again=false,full1=false;/* 写真の一覧は、開いたとき1回だけ全部もらう */
+async function sync(){
+ cfg=load('cfg',null);if(!cfg)return draw();if(busy){again=true;return}busy=true;
+ try{
+  const dirty=load('dirty',[]),sent=dirty.map(i=>items[i]).filter(i=>i&&i.kind==='b'),j=await post({items:sent});
+  items=load('items',{})||{};let d=new Set(load('dirty',[]));for(const s of sent)if(items[s.id]?.u===s.u)d.delete(s.id);
+  for(const i of j.items||[])if(i&&i.kind==='b'&&/^\w{1,60}$/.test(i.id)&&Number.isFinite(i.u)&&i.d&&(!items[i.id]||i.u>items[i.id].u)){items[i.id]=i;d.delete(i.id)}
+  save('items',items);save('dirty',[...d]);
+  /* 写真: まず大きい画像を送り、番号をもらってから一覧に入れる */
+  for(const h of Object.values(H)){if(h.del||h.d.fid||!h.has)continue;const o=await dbGet(h.id);const r=await post({photo:{id:h.id,b64:o.full.split(',')[1]}},120000);o.d.fid=r.fid;o.u=Date.now();o.dirty=true;await dbPut(o);H[h.id]=lite(o);draw()}
+  const out=Object.values(H).filter(h=>h.dirty&&(h.d.fid||h.del));
+  let s=0;const rows=[];do{const part=out.slice(s,s+20).map(({dirty,has,...o})=>o),q=await post({photos:part,since:full1?Date.now()-1728e5:0});if(s+20>=out.length)rows.push(...q.items);s+=20}while(s<out.length);
+  for(const h of out){const o=await dbGet(h.id);if(o&&o.u===h.u){o.dirty=false;await dbPut(o);H[h.id]=lite(o)}}
+  for(const i of rows)if(i&&i.kind==='h'&&/^\w{1,60}$/.test(i.id)&&i.d&&(!H[i.id]||i.u>H[i.id].u)){const o={...(await dbGet(i.id)||{}),...i,dirty:false};await dbPut(o);H[i.id]=lite(o)}
+  full1=true;bad=false;msg='';
+ }catch(e){bad=navigator.onLine!==false;msg=e.message==='key'?'合言葉がちがいます。「野沢家の予定」の設定でつなぎ直してください。':'家族との共有に失敗しました。書いた内容は、この端末に残っています。'+(/^[^a-z]/i.test(e.message)?`（${e.message.slice(0,80)}）`:'')}
+ busy=false;draw();if(again){again=false;sync()}
+}
+
+/* ---------- 表示 ---------- */
+$('art').innerHTML=(()=>{const C=['light-dark(#b9dc4a,#93b936)','light-dark(#a7cf3b,#83a92c)','light-dark(#c9e667,#a6cb48)'],R=[[5,52],[6,76],[6,102],[5,128],[4,153],[3,177],[2,199],[1,218]];let s='<path d="M112 46C108 28 112 16 124 4" fill="none" stroke="light-dark(#7a5a2c,#a57f4b)" stroke-width="7" stroke-linecap="round"/><path d="M120 22c26-24 62-20 88 2-12 4-16 12-16 22-14-4-22 2-28 12-10-12-28-14-44-36z" fill="light-dark(#4d8a22,#5f9a30)"/><path d="M122 23c24 2 44 8 66 8" fill="none" stroke="light-dark(#8fbe55,#a3cf6e)" stroke-width="2.5"/>',k=0;for(const[n,y]of R)for(let i=0;i<n;i++){const x=112+(i-(n-1)/2)*29+(k%2?1.5:-1.5);s+=`<ellipse cx="${x}" cy="${y}" rx="17" ry="18.5" fill="${C[k++%3]}" stroke="light-dark(#8db32c,#6d8f24)" stroke-width="1.2"/><ellipse cx="${x-5}" cy="${y-7}" rx="4.2" ry="5.6" fill="#fff" opacity=".55"/>`}return s})();
+const card=(i,d)=>{const e=i.d,p=pics4(i.id);return`<div class="e"><h3>${d?md(e.date)+(e.date.slice(0,4)!==T().slice(0,4)?` ${e.date.slice(0,4)}年`:''):''}${(e.work||[]).map(w=>`<span class="t">${esc(w)}</span>`).join('')}</h3>${e.place||e.agent||e.kg||e.brix?`<p class="s">${esc([e.place,e.agent&&`薬: ${[e.agent,e.rate,e.amount].filter(Boolean).join('、')}`,e.kg&&`収穫 ${e.kg}kg`,e.brix&&`糖度 ${e.brix}度`].filter(Boolean).join('　'))}</p>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}${p.length?`<div class="ph">${p.map((h,n)=>`<button data-v="${esc(h.id)}" aria-label="写真${n+1}を大きく見る"><img alt="" src="${h.d.th}">${h.d.fid?'':'<i>この端末だけ</i>'}</button>`).join('')}</div>`:''}<div class="row" style="margin-top:8px"><button data-e="${esc(i.id)}">直す</button></div></div>`};
+function draw(){
+ const t=T(),y=+t.slice(0,4),L=ent(),nowT=[...new Set(at(t).map(x=>x.n))],nx=[...tasks(y),...tasks(y+1)].filter(x=>x.s>t&&!nowT.includes(x.n)).sort((a,b)=>a.s<b.s?-1:1)[0];
+ $('link').hidden=!!cfg&&!bad;$('link').firstElementChild.textContent=cfg?msg:'いまは、この端末だけに保存しています。「野沢家の予定」で合言葉を入れてつなぐと、家族のスマホでも見られ、写真もGoogleドライブに残ります。';
+ $('h1').textContent=nowT.length?`いまは${nowT.slice(0,2).join('と')}の時期`:'いまは木を見守る時期';
+ $('h2').textContent=nx?`次は ${nx.n}（${day(nx.s).getMonth()+1}月${day(nx.s).getDate()<11?'上旬':day(nx.s).getDate()<21?'中旬':'下旬'}ごろから）`:'';
+ const[Y,M]=cur.split('-').map(Number);$('ym').textContent=`${Y}年${M}月`;
+ const f=day(cur+'-01').getDay(),first=plus(cur+'-01',-f),len=Math.ceil((f+new Date(Y,M,0).getDate())/7)*7,by={};for(const i of L)(by[i.d.date]??=[]).push(i);
+ $('grid').innerHTML=[...Array(len)].map((_,n)=>{const d=plus(first,n),es=by[d]||[],w=[...new Set(es.flatMap(i=>i.d.work||[]))],ph=es.flatMap(i=>pics4(i.id))[0],pl=tasks(+d.slice(0,4)).filter(x=>x.s===d||(x.b&&d>=x.s&&d<=x.e&&diff(x.e,x.s)<=5)),c=w.slice(0,ph?2:3);
+  return`<button data-d="${d}" aria-pressed="${d===sel}" aria-label="${md(d)} 日記${es.length}件" class="${d===t?'now ':''}${d.slice(0,7)!==cur?'out':''}"><b>${+d.slice(8)}</b>${ph?`<img alt="" src="${ph.d.th}">`:''}${c.map(x=>`<span class="w">${esc(x)}</span>`).join('')}${es.length&&!w.length&&!ph?'<span class="w">日記</span>':''}${pl.slice(0,ph?1:2).map(x=>`<span class="p">${x.n}</span>`).join('')}${w.length>c.length?`<em>ほか${w.length-c.length}件</em>`:''}</button>`}).join('');
+ const es=by[sel]||[],a=at(sel),old=L.filter(i=>i.d.date.slice(0,4)<sel.slice(0,4)&&Math.abs(diff(sel.slice(0,4)+(i.d.date.slice(4)==='-02-29'?'-02-28':i.d.date.slice(4)),sel))<=5).slice(0,3);
+ $('day').innerHTML=`<h2>${md(sel)}</h2>${a.length?`<p class="note">時期の目安: ${[...new Set(a.map(x=>x.n))].join('、')}</p>`:''}${es.map(i=>card(i)).join('')||'<p class="note">この日の日記はまだありません。</p>'}<div><button class="main" data-n="1">この日の日記を書く</button></div>${old.length?`<div><b>去年までの今ごろ</b>${old.map(i=>card(i,1)).join('')}</div>`:''}`;
+ const by_=+sel.slice(0,4),pY=planY(),b=bloom(pY);$('blL').textContent=`${pY}年の満開日`;if(document.activeElement!==$('bl'))$('bl').value=b||'';$('blX').hidden=!b;
+ $('blN').textContent=b?'入れた満開日から計算しています。':'まだ入っていないので、山梨県の露地の試験例（5月27日）で計算した目安です。満開になったら日にちを入れてください。';
+ $('steps').innerHTML=tasks(pY).filter(x=>x.b).sort((p,q)=>p.s<q.s?-1:1).map(x=>{const k=diff(x.s,t);return`<li>${x.n}<b>${md(x.s)}〜${md(x.e)}</b><span class="note">${k>0&&k<60?`あと${k}日。`:k<=0&&x.e>=t?'いまがその時期。':''}${x.t}</span></li>`}).join('');
+ const yd=d=>(diff(d,by_+'-01-01'))/365*100,G={};for(const x of tasks(by_))(G[x.n]??=[]).push(x);
+ $('mon').innerHTML=[...Array(12)].map((_,i)=>`<span>${i+1}</span>`).join('');
+ $('bars').innerHTML=Object.entries(G).sort((p,q)=>Math.min(...p[1].map(x=>yd(x.s)))-Math.min(...q[1].map(x=>yd(x.s)))).map(([n,v])=>`<div class="r${v.some(x=>t>=x.s&&t<=x.e)?' on':''}"><span>${n}</span><div class="k" role="img" aria-label="${v.map(x=>md(x.s)+'から'+md(x.e)).join('、')}">${v.map(x=>`<i style="left:${yd(x.s)}%;width:${Math.max(1.4,yd(x.e)-yd(x.s))}%"></i>`).join('')}${by_===y?`<span class="n" style="left:${yd(t)}%"></span>`:''}</div></div>`).join('');
+ const q=$('q').value.trim(),w=$('qw').value,R=L.filter(i=>(!w||(i.d.work||[]).includes(w))&&(!q||[i.d.text,i.d.agent,i.d.place,i.d.date].join(' ').includes(q)));
+ const kg=R.filter(i=>i.d.date.startsWith(String(y))).reduce((s,i)=>s+(+i.d.kg||0),0);$('sum').textContent=L.length?`${R.length}件${kg?`、今年の収穫 ${Math.round(kg*10)/10}kg`:''}`:'まだ日記がありません。今日の作業から書いてみましょう。';
+ $('list').innerHTML=R.slice(0,show).map(i=>card(i,1)).join('');$('more').hidden=R.length<=show;
+}
+
+/* ---------- 書く ---------- */
+$('fw').innerHTML=WORK.map((w,i)=>`<label><input type="checkbox" value="${w}" id="w${i}"><span>${w}</span></label>`).join('');$('qw').innerHTML='<option value="">全部</option>'+WORK.map(w=>`<option>${w}</option>`).join('');
+const wk=()=>[...$('fw').querySelectorAll(':checked')].map(c=>c.value),cond=()=>{const w=wk();$('spr').hidden=!w.some(x=>SPR.includes(x))&&!$('fa').value;$('har').hidden=!w.includes('収穫')&&!$('fk').value&&!$('fs').value};$('fw').onchange=cond;
+function pv(){$('pv').innerHTML=pics.map((p,n)=>`<button type="button" data-r="${n}" aria-label="写真${n+1}をはずす"><img alt="" src="${p.th}"><i>はずす</i></button>`).join('')}
+$('pv').onclick=e=>{const b=e.target.closest('button');if(b){pics.splice(+b.dataset.r,1);pv()}};
+$('fi').onchange=async e=>{const F=[...e.target.files];e.target.value='';$('sv').disabled=true;for(const f of F){if(pics.length>=6){toast('写真は1つの日記に6枚までです');break}try{pics.push(await shrink(f));pv()}catch{toast('読みこめない写真がありました')}}$('sv').disabled=false};
+function open_(id,d){const e=id?items[id].d:{date:d};edit=id||null;$('dT').textContent=id?'日記を直す':'日記を書く';$('fd').value=e.date;for(const c of $('fw').querySelectorAll('input'))c.checked=(e.work||[]).includes(c.value);
+ $('fa').value=e.agent||'';$('fb').value=e.rate||'';$('fc').value=e.amount||'';$('fk').value=e.kg||'';$('fs').value=e.brix||'';$('fp').value=e.place||'';$('ft').value=e.text||'';$('fl').innerHTML=[...new Set(ent().map(i=>i.d.place).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join('');
+ pics=id?pics4(id).map(h=>({id:h.id,th:h.d.th})):[];pv();cond();$('er').hidden=true;$('dl').hidden=!id;$('dlg').showModal()}
+$('f').onsubmit=async e=>{e.preventDefault();const d={name:'',date:$('fd').value,work:wk(),agent:$('fa').value.trim(),rate:$('fb').value.trim(),amount:$('fc').value.trim(),kg:parseFloat($('fk').value)||'',brix:parseFloat($('fs').value)||'',place:$('fp').value.trim(),text:$('ft').value.trim()};
+ const m=!d.date?'日にちを入れてください':!d.work.length&&!d.text&&!pics.length?'作業、日記、写真のどれかを入れてください':'';$('er').textContent=m;$('er').hidden=!m;if(m)return;
+ const id=edit||'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);$('sv').disabled=true;let ok=true;
+ try{const keep=new Set(pics.map(p=>p.id));if(edit)for(const h of pics4(id))if(!keep.has(h.id))await rmH(h.id);
+  for(const[n,p]of pics.entries()){if(p.id){const o=await dbGet(p.id);if(o&&o.d.n!==n){o.d.n=n;o.u=Math.max(Date.now(),o.u+1);o.dirty=true;await dbPut(o);H[o.id]=lite(o)}continue}const o={id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),kind:'h',u:Date.now(),del:false,dirty:true,d:{name:'',diary:id,n,th:p.th},full:p.full};await dbPut(o);H[o.id]=lite(o)}}catch{ok=false}
+ $('sv').disabled=false;sel=d.date;cur=sel.slice(0,7);$('dlg').close();put(id,d);toast(ok?'日記を保存しました':'日記は保存しましたが、写真をこの端末に保存できませんでした')};
+async function rmH(id){const o=await dbGet(id);if(!o)return;delete o.full;o.del=true;o.dirty=true;o.u=Math.max(Date.now(),o.u+1);await dbPut(o);H[id]=lite(o)}
+$('cc').onclick=()=>$('dlg').close();
+let arm=0;$('dl').onclick=async()=>{if(Date.now()-arm>4000){arm=Date.now();$('dl').textContent='もう一度押すと、写真も消えます';setTimeout(()=>$('dl').textContent='この日記を削除',4000);return}arm=0;const id=edit;for(const h of pics4(id))await rmH(h.id);$('dlg').close();$('dl').textContent='この日記を削除';put(id,items[id].d,true);toast('日記を削除しました')};
+/* ---------- 写真を大きく ---------- */
+async function view(id){const h=H[id],v=$('v'),im=v.querySelector('img'),s=v.querySelector('span');im.src=h.d.th;s.textContent='';v.showModal();v.dataset.id=id;let o=await dbGet(id).catch(()=>null);
+ if(!o?.full&&h.d.fid&&cfg){s.textContent='大きい写真を読んでいます';try{const r=await post({getPhoto:h.d.fid});if(!/^[A-Za-z0-9+/=]+$/.test(r.b64))throw 0;o={...o,full:'data:image/jpeg;base64,'+r.b64};await dbPut(o).catch(()=>{});H[id]=lite(o);s.textContent=''}catch{s.textContent='大きい写真を読めませんでした'}}
+ if(o?.full&&v.dataset.id===id)im.src=o.full}
+$('v').onclick=e=>{if(e.target.tagName!=='IMG')$('v').close()};
+document.addEventListener('click',e=>{const b=e.target.closest('#day button,#list button');if(!b)return;if(b.dataset.v)view(b.dataset.v);else if(b.dataset.e)open_(b.dataset.e);else if(b.dataset.n)open_(null,sel)});
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.d;cur=sel.slice(0,7);draw();$('grid').querySelector(`[data-d="${sel}"]`).focus({preventScroll:true});if(innerWidth<860)$('day').scrollIntoView({block:'nearest'})};
+const mv=n=>{const[y,m]=cur.split('-').map(Number);cur=ymd(new Date(y,m-1+n,1)).slice(0,7);sel=T().startsWith(cur)?T():cur+'-01';draw()};$('prev').onclick=()=>mv(-1);$('next').onclick=()=>mv(1);$('now').onclick=()=>{sel=T();cur=sel.slice(0,7);draw()};
+$('fab').onclick=()=>open_(null,sel>T()?T():sel);$('q').oninput=$('qw').onchange=()=>{show=15;draw()};$('more').onclick=()=>{show+=30;draw()};
+$('bl').onchange=()=>{const v=$('bl').value,y=String(planY());if(!v)return;if(v.slice(0,4)!==y||+v.slice(5,7)<4||+v.slice(5,7)>7){toast(`${y}年の4月から7月の日にちを入れてください`);$('bl').value=bloom(y)||'';return}$('bl').blur();put('bloom_'+y,{name:'',bloom:true,date:v});toast('作業の日にちを計算し直しました')};
+$('blX').onclick=()=>{const y=planY(),d=items['bloom_'+y].d;put('bloom_'+y,d,true);toast('満開日を消しました',()=>put('bloom_'+y,d))};
+addEventListener('storage',e=>{if(e.key==='yotei.items'||e.key==='yotei.cfg'){items=load('items',{})||{};cfg=load('cfg',null);draw()}});
+const wake=()=>{if(!document.hidden)sync()};addEventListener('online',wake);document.addEventListener('visibilitychange',wake);setInterval(wake,60000);
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+draw();dbAll().then(L=>{for(const o of L)H[o.id]=lite(o);draw()}).catch(()=>toast('この端末では写真を保存できません')).finally(sync);
+}
+</script>
+</body>
+</html>
